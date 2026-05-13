@@ -17,26 +17,51 @@ final dynamic sampleCloseHouseholdFlows = {
       "pages": [
         {
           "page": "closeHouseholdDetails",
-          "label": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_HEADING",
+          "label": "CLOSE_HOUSEHOLD_DETAILS_HEADING",
           "order": 1,
           "type": "object",
           "description": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_DESCRIPTION",
           "actionLabel": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_ACTION_LABEL",
           "properties": [
             {
+              "type": "date",
+              "label": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_date_LABEL",
+              "order": 1,
+              "value": "",
+              "format": "date",
+              "hidden": false,
+              "tooltip": "",
+              "helpText": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_date_HELP_TEXT",
+              "infoText": "",
+              "readOnly": true,
+              "fieldName": "date",
+              "deleteFlag": false,
+              "innerLabel": "",
+              "systemDate": true,
+              "validations": [
+                {
+                  "type": "required",
+                  "value": false,
+                  "message":
+                      "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_date_REQUIRED_ERROR"
+                }
+              ],
+              "errorMessage": "",
+              "isMultiSelect": false
+            },
+            {
               "type": "string",
-              "label":
-                  "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_administrativeArea_LABEL",
+              "label": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_settlement_LABEL",
               "order": 1,
               "value": "",
               "format": "locality",
               "hidden": false,
               "tooltip": "",
               "helpText":
-                  "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_administrativeArea_HELP_TEXT",
+                  "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_settlement_HELP_TEXT",
               "infoText": "",
               "readOnly": false,
-              "fieldName": "administrativeArea",
+              "fieldName": "settlement",
               "deleteFlag": false,
               "innerLabel": "",
               "systemDate": false,
@@ -143,6 +168,7 @@ final dynamic sampleCloseHouseholdFlows = {
           "autoEnable": null
         }
       ],
+      "overView": "CLOSEHOUSEHOLD_SUMMARY_HEADING",
       "summary": true,
       "onAction": [
         {
@@ -204,6 +230,15 @@ final dynamic sampleCloseHouseholdFlows = {
           "primaryAction": {
             "label":
                 "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDSUCCESS_PRIMARY_ACTION_LABEL",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {"type": "DETAILS"}
+              }
+            ]
+          },
+          "secondaryAction": {
+            "label": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLD_SUCCESS_SECONDARY_ACTION_LABEL",
             "onAction": [
               {
                 "actionType": "NAVIGATION",

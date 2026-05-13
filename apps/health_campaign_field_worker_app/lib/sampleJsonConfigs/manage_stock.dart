@@ -564,7 +564,7 @@ final dynamic sampleInventoryFlows = {
           "properties": [
             {
               "type": "integer",
-              "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_dateOfReceipt",
+              "label": "INVENTORY_TRANSACTION_DATE_LABEL",
               "order": 1,
               "value": "",
               "format": "date",
@@ -578,12 +578,90 @@ final dynamic sampleInventoryFlows = {
               "innerLabel": "",
               "systemDate": true,
               "includeInForm": true,
+              "visibilityCondition": {
+                "expression": [
+                  {
+                    "condition": "navigation.stockEntryType == 'RECEIPT'",
+                    "type": "custom"
+                  }
+                ]
+              },
               "validations": [
                 {
                   "type": "required",
                   "value": true,
                   "message":
-                      "APPONE_MANAGESTOCK_WAREHOUSE_label_dateOfReceipt_mandatory_message"
+                      "INVENTORY_TRANSACTION_DATE_REQUIRED_MESSAGE"
+                }
+              ],
+              "errorMessage": "",
+              "isMultiSelect": false
+            },
+            {
+              "type": "integer",
+              "label": "INVENTORY_DATE_OF_ISSUE_LABEL",
+              "order": 1,
+              "value": "",
+              "format": "date",
+              "hidden": false,
+              "tooltip": "",
+              "helpText": "",
+              "infoText": "",
+              "readOnly": true,
+              "fieldName": "dateOfEntry",
+              "deleteFlag": false,
+              "innerLabel": "",
+              "systemDate": true,
+              "includeInForm": true,
+              "visibilityCondition": {
+                "expression": [
+                  {
+                    "condition": "navigation.stockEntryType == 'ISSUED'",
+                    "type": "custom"
+                  }
+                ]
+              },
+              "validations": [
+                {
+                  "type": "required",
+                  "value": true,
+                  "message":
+                      "INVENTORY_TRANSACTION_DATE_REQUIRED_MESSAGE"
+                }
+              ],
+              "errorMessage": "",
+              "isMultiSelect": false
+            },
+            {
+              "type": "integer",
+              "label": "INVENTORY_DATE_OF_RETURN_LABEL",
+              "order": 1,
+              "value": "",
+              "format": "date",
+              "hidden": false,
+              "tooltip": "",
+              "helpText": "",
+              "infoText": "",
+              "readOnly": true,
+              "fieldName": "dateOfEntry",
+              "deleteFlag": false,
+              "innerLabel": "",
+              "systemDate": true,
+              "includeInForm": true,
+              "visibilityCondition": {
+                "expression": [
+                  {
+                    "condition": "navigation.stockEntryType == 'RETURNED'",
+                    "type": "custom"
+                  }
+                ]
+              },
+              "validations": [
+                {
+                  "type": "required",
+                  "value": true,
+                  "message":
+                      "INVENTORY_TRANSACTION_DATE_REQUIRED_MESSAGE"
                 }
               ],
               "errorMessage": "",
@@ -620,14 +698,14 @@ final dynamic sampleInventoryFlows = {
               "type": "dynamic",
               "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich",
               "order": 3,
-              "value": "",
+              "value": "{{fn:getUserFacilityId()}}",
               "format": "custom",
               "hidden": false,
               "tooltip": "",
               "helpText":
                   "MANAGESTOCK_WAREHOUSE_label_facilityToWhich_HELPTEXT_LABEL",
               "infoText": "",
-              "readOnly": false,
+              "readOnly": true,
               "fieldName": "facilityToWhich",
               "deleteFlag": false,
               "innerLabel": "",
@@ -950,6 +1028,14 @@ final dynamic sampleInventoryFlows = {
               "deleteFlag": false,
               "innerLabel": "",
               "systemDate": false,
+              "visibilityCondition": {
+                "expression": [
+                  {
+                    "condition": "navigation.stockEntryType == 'RECEIPT' || navigation.stockEntryType == 'ISSUED'",
+                    "type": "custom"
+                  }
+                ]
+              },
               "validations": [
                 {
                   "type": "required",
@@ -1094,6 +1180,42 @@ final dynamic sampleInventoryFlows = {
               }
             },
             {
+              "type": "string",
+              "label": "INVENTORY_SUPERVISOR_CODE_LABEL",
+              "order": 3,
+              "value": "",
+              "format": "scanner",
+              "hidden": false,
+              "tooltip": "",
+              "helpText": "INVENTORY_SUPERVISOR_CODE_HELPTEXT",
+              "infoText": "",
+              "readOnly": false,
+              "fieldName": "supervisorCode",
+              "deleteFlag": false,
+              "innerLabel": "",
+              "systemDate": false,
+              "includeInForm": true,
+              "includeInSummary": true,
+              "visibilityCondition": {
+                "expression": [
+                  {
+                    "condition": "navigation.stockEntryType == 'RETURNED'",
+                    "type": "custom"
+                  }
+                ]
+              },
+              "validations": [
+                {
+                  "type": "required",
+                  "value": true,
+                  "message": "INVENTORY_SUPERVISOR_CODE_REQUIRED_MESSAGE"
+                }
+              ],
+              "errorMessage": "",
+              "isMultiSelect": false,
+              "enums": []
+            },
+            {
               "type": "integer",
               "label": "APPONE_INVENTORY_QUANTITY_RETURNED_LABEL",
               "order": 4,
@@ -1128,6 +1250,11 @@ final dynamic sampleInventoryFlows = {
                   "message": "QUANTITY_RETURN_MIN_REQUIRED_ERROR_MESSAGE"
                 },
                 {
+                  "type": "max",
+                  "value": "{{navigation.stockBalances}}",
+                  "message": "INVENTORY_QUANTITY_EXCEEDS_STOCK_BALANCE_MESSAGE"
+                },
+                {
                   "type": "regex",
                   "value": r"^[0-9]+$",
                   "message": "QUANTITY_VALID_NUMBER_ERROR_MESSAGE"
@@ -1139,7 +1266,7 @@ final dynamic sampleInventoryFlows = {
             },
             {
               "type": "integer",
-              "label": "APPONE_INVENTORY_QUANTITY_WASTAGE_LABEL",
+              "label": "INVENTORY_QUANTITY_EMPTY_RETURNED_LABEL",
               "order": 5,
               "value": "",
               "format": "text",
@@ -1148,7 +1275,7 @@ final dynamic sampleInventoryFlows = {
               "helpText": "",
               "infoText": "",
               "readOnly": false,
-              "fieldName": "quantityWastage",
+              "fieldName": "quantityEmptyReturned",
               "deleteFlag": false,
               "innerLabel": "",
               "visibilityCondition": {
@@ -1163,10 +1290,40 @@ final dynamic sampleInventoryFlows = {
               "systemDate": false,
               "validations": [
                 {
-                  "type": "required",
-                  "value": true,
-                  "message": "QUANTITY_WASTAGE_REQUIRED_ERROR_MESSAGE"
-                },
+                  "type": "regex",
+                  "value": r"^[0-9]+$",
+                  "message": "QUANTITY_VALID_NUMBER_ERROR_MESSAGE"
+                }
+              ],
+              "errorMessage": "",
+              "isMultiSelect": false,
+              "enums": null
+            },
+            {
+              "type": "integer",
+              "label": "INVENTORY_QUANTITY_UNUSED_RETURNED_LABEL",
+              "order": 6,
+              "value": "",
+              "format": "text",
+              "hidden": false,
+              "tooltip": "",
+              "helpText": "",
+              "infoText": "",
+              "readOnly": false,
+              "fieldName": "quantityUnusedReturned",
+              "deleteFlag": false,
+              "innerLabel": "",
+              "visibilityCondition": {
+                "expression": [
+                  {
+                    "condition":
+                        "navigation.stockEntryType == 'RETURNED' && navigation.isDistributor",
+                    "type": "custom"
+                  }
+                ]
+              },
+              "systemDate": false,
+              "validations": [
                 {
                   "type": "regex",
                   "value": r"^[0-9]+$",
@@ -1179,8 +1336,8 @@ final dynamic sampleInventoryFlows = {
             },
             {
               "type": "integer",
-              "label": "APPONE_INVENTORY_QUANTITY_PARTIAL_USED_LABEL",
-              "order": 6,
+              "label": "INVENTORY_QUANTITY_PARTIAL_RETURNED_LABEL",
+              "order": 7,
               "value": "",
               "format": "text",
               "hidden": false,
@@ -1188,7 +1345,7 @@ final dynamic sampleInventoryFlows = {
               "helpText": "",
               "infoText": "",
               "readOnly": false,
-              "fieldName": "quantityPartialUsed",
+              "fieldName": "quantityPartialReturned",
               "deleteFlag": false,
               "innerLabel": "",
               "visibilityCondition": {
@@ -1270,7 +1427,7 @@ final dynamic sampleInventoryFlows = {
                 "expression": [
                   {
                     "condition":
-                        "stockProductDetails.quantitySent!=stockProductDetails.quantityReceived"
+                        "navigation.stockEntryType == 'RETURNED' || stockProductDetails.quantitySent!=stockProductDetails.quantityReceived"
                   }
                 ]
               },

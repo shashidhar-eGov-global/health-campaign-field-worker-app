@@ -22,8 +22,14 @@ final dynamic sampleComplaintFlows = {
                       "actionType": "CLEAR_STATE",
                       "properties": {
                         "name": "pgrService",
-                        "filterKeys": ["serviceRequestId", "mobileNumber"],
-                        "widgetKeys": ["complaintNumber", "mobileNumber"],
+                        "filterKeys": [
+                          "serviceRequestId",
+                          "mobileNumber"
+                        ],
+                        "widgetKeys": [
+                          "complaintNumber",
+                          "mobileNumber"
+                        ],
                         "triggerSearch": true
                       }
                     }
@@ -38,8 +44,20 @@ final dynamic sampleComplaintFlows = {
                     {
                       "type": "template",
                       "label": "COMPLAINT_INBOX_SEARCH_MOBILE_NUMBER_LABEL",
-                      "format": "textInput",
-                      "fieldName": "mobileNumber"
+                      "format": "mobileNumber",
+                      "fieldName": "mobileNumber",
+                      "validations": [
+                        {
+                          "type": "minLength",
+                          "value": 11,
+                          "message": "MOBILE_LENGTH_11_DIGITS"
+                        },
+                        {
+                          "type": "maxLength",
+                          "value": 11,
+                          "message": "MOBILE_LENGTH_11_DIGITS"
+                        }
+                      ]
                     }
                   ],
                   "type": "default",
@@ -126,13 +144,10 @@ final dynamic sampleComplaintFlows = {
                   ],
                   "showCloseButton": true,
                   "barrierDismissible": true
-                },
-                "mainAxisSize": "min",
-                "mainAxisAlignment": "start"
+                }
               }
             },
             {
-              "icon": "FilterAlt",
               "type": "template",
               "label": "COMPLAINT_INBOX_FILTER_LABEL",
               "format": "actionPopup",
@@ -143,35 +158,16 @@ final dynamic sampleComplaintFlows = {
                 "type": "tertiary",
                 "suffixIcon": "FilterAlt",
                 "popupConfig": {
-                  "onOpenAction": [
-                    {
-                      "actionType": "CLEAR_STATE",
-                      "properties": {
-                        "name": "pgrService",
-                        "filterKeys": [
-                          "name",
-                          "serviceCode",
-                          "localityBoundaryCode"
-                        ],
-                        "widgetKeys": [
-                          "assignTo",
-                          "complaintType",
-                          "locality"
-                        ],
-                        "triggerSearch": true
-                      }
-                    }
-                  ],
                   "body": [
                     {
                       "data": [
                         {
-                          "code": "ASSIGN_TO_ME",
-                          "name": "ASSIGN_TO_ME"
-                        },
-                        {
                           "code": "ASSIGN_TO_ALL",
                           "name": "ASSIGN_TO_ALL"
+                        },
+                        {
+                          "code": "ASSIGN_TO_ME",
+                          "name": "ASSIGN_TO_ME"
                         }
                       ],
                       "type": "template",
@@ -180,11 +176,40 @@ final dynamic sampleComplaintFlows = {
                     },
                     {
                       "type": "template",
-                      "enums": "{{fn:getUniqueComplaintTypes(contextData)}}",
                       "label": "COMPLAINT_INBOX_FILTER_COMPLAINT_TYPE_LABEL",
                       "format": "dropdownTemplate",
+                      "fieldName": "complaintType",
                       "valueKey": "code",
-                      "fieldName": "complaintType"
+                      "enums": [
+                        {
+                          "code": "TechnicalIssues",
+                          "name": "Technical Issues"
+                        },
+                        {
+                          "code": "PerformanceIssues",
+                          "name": "Performance Issues"
+                        },
+                        {
+                          "code": "StockIssues",
+                          "name": "Stock Issues"
+                        },
+                        {
+                          "code": "AppMalfunctionIssues",
+                          "name": "App Malfunction Issues"
+                        },
+                        {
+                          "code": "DataReconciliationIssues",
+                          "name": "Data Reconciliation Issues"
+                        },
+                        {
+                          "code": "AttendanceIssues",
+                          "name": "Attendance Issues"
+                        },
+                        {
+                          "code": "Others",
+                          "name": "Others"
+                        }
+                      ]
                     },
                     {
                       "type": "template",
@@ -201,50 +226,9 @@ final dynamic sampleComplaintFlows = {
                   "footerActions": [
                     {
                       "type": "template",
-                      "label": "COMPLAINT_INBOX_FILTER_SECONDARY_ACTION_LABEL",
-                      "format": "button",
-                      "onAction": [
-                        {
-                          "actionType": "CLEAR_STATE",
-                          "properties": {
-                            "name": "pgrService",
-                            "filterKeys": [
-                              "name",
-                              "serviceCode",
-                              "localityBoundaryCode"
-                            ],
-                            "widgetKeys": [
-                              "assignTo",
-                              "complaintType",
-                              "locality"
-                            ],
-                            "triggerSearch": true
-                          }
-                        }
-                      ],
-                      "fieldName": "cancel",
-                      "properties": {
-                        "size": "large",
-                        "type": "secondary",
-                        "mainAxisSize": "max"
-                      }
-                    },
-                    {
-                      "type": "template",
                       "label": "COMPLAINT_INBOX_FILTER_PRIMARY_ACTION_LABEL",
                       "format": "button",
                       "onAction": [
-                        {
-                          "actionType": "CLEAR_STATE",
-                          "properties": {
-                            "name": "pgrService",
-                            "filterKeys": [
-                              "name",
-                              "serviceCode",
-                              "localityBoundaryCode"
-                            ]
-                          }
-                        },
                         {
                           "actionType": "CLOSE_POPUP",
                           "properties": {}
@@ -262,15 +246,15 @@ final dynamic sampleComplaintFlows = {
                               },
                               {
                                 "key": "serviceCode",
-                                "value": "{{complaintType }}",
-                                "applyIf": "{{complaintType }} !=null && {{complaintType }} !=null",
+                                "value": "{{complaintType}}",
+                                "applyIf": "{{complaintType}} != null",
                                 "operation": "equals"
                               },
                               {
                                 "key": "localityBoundaryCode",
                                 "root": "address",
-                                "value": "{{ locality }}",
-                                "applyIf": "{{locality }} !=null && {{locality }} !=null",
+                                "value": "{{locality}}",
+                                "applyIf": "{{locality}} != null",
                                 "operation": "equals"
                               }
                             ],
@@ -288,9 +272,7 @@ final dynamic sampleComplaintFlows = {
                   ],
                   "showCloseButton": true,
                   "barrierDismissible": true
-                },
-                "mainAxisSize": "min",
-                "mainAxisAlignment": "start"
+                }
               }
             },
             {
@@ -325,29 +307,6 @@ final dynamic sampleComplaintFlows = {
                   "title": "COMPLAINT_INBOX_SORT_POPUP_LABEL",
                   "titleIcon": "SortSvg",
                   "footerActions": [
-                    {
-                      "type": "template",
-                      "label": "COMPLAINT_INBOX_SORT_SECONDARY_ACTION_LABEL",
-                      "format": "button",
-                      "onAction": [
-                        {
-                          "actionType": "CLEAR_STATE",
-                          "properties": {
-                            "name": "pgrService",
-                            "widgetKeys": [
-                              "sortBy"
-                            ],
-                            "triggerSearch": true
-                          }
-                        }
-                      ],
-                      "fieldName": "cancel",
-                      "properties": {
-                        "size": "large",
-                        "type": "secondary",
-                        "mainAxisSize": "max"
-                      }
-                    },
                     {
                       "type": "template",
                       "label": "COMPLAINT_INBOX_SORT_PRIMARY_ACTION_LABEL",
@@ -385,9 +344,7 @@ final dynamic sampleComplaintFlows = {
                   ],
                   "showCloseButton": true,
                   "barrierDismissible": true
-                },
-                "mainAxisSize": "min",
-                "mainAxisAlignment": "start"
+                }
               }
             }
           ],
@@ -408,7 +365,7 @@ final dynamic sampleComplaintFlows = {
                   {
                     "key": "COMPLAINT_INBOX_COMPLAINT_NUMBER",
                     "value": "{{item.PgrServiceModel.serviceRequestId}}",
-                    "defaultValue": "Sync data to generate complaint number"
+                    "defaultValue": "Not generated (Sync required)"
                   },
                   {
                     "key": "COMPLAINT_INBOX_COMPLAINT_TYPE",
@@ -433,7 +390,7 @@ final dynamic sampleComplaintFlows = {
               },
               {
                 "type": "template",
-                "label": "COMPLAINT_DETAILS_VIEW_ACTION_LABEL",
+                "label": "OPEN",
                 "format": "button",
                 "onAction": [
                   {
@@ -458,91 +415,37 @@ final dynamic sampleComplaintFlows = {
                   "mainAxisAlignment": "center"
                 }
               }
-            ],
-            "fieldName": "complaintCard"
+            ]
           },
           "format": "listView",
-          "hidden": false,
-          "fieldName": "listView",
-          "properties": {
-            "spacing": "spacer4"
-          },
-          "visibilityCondition": "{{ context.ComplaintWrapper.empty }}"
+          "fieldName": "listView"
         }
       ],
       "name": "complaintInbox",
       "footer": [
         {
           "type": "template",
-          "label": "COMPLAINT_INBOX_PRIMARY_ACTION",
+          "label": "FILE COMPLAINT",
           "format": "button",
           "onAction": [
             {
               "actionType": "NAVIGATION",
               "properties": {
-                "data": [],
                 "name": "COMPLAINT_CREATE",
                 "type": "FORM"
               }
             }
           ],
           "fieldName": "fileComplaint",
-          "mandatory": true,
           "properties": {
             "size": "large",
             "type": "primary",
-            "mainAxisSize": "max",
-            "mainAxisAlignment": "center"
+            "mainAxisSize": "max"
           }
         }
       ],
-      "header": [
-        {
-          "type": "template",
-          "label": "COMPLAINT_INBOX_BACK",
-          "format": "backLink",
-          "onAction": [
-            {
-              "actionType": "BACK_NAVIGATION",
-              "properties": {
-                "name": "HOME",
-                "type": "HOME"
-              }
-            }
-          ]
-        }
-      ],
-      "heading": "COMPLAINT_INBOX_HEADING",
-      "screenType": "TEMPLATE",
-      "description": "COMPLAINT_INBOX_DESCRIPTION",
-      "initActions": [
-        {
-          "actionType": "SEARCH_EVENT",
-          "properties": {
-            "data": [
-              {
-                "key": "tenantId",
-                "value": "{{singleton.selectedProject.tenantId}}",
-                "operation": "equals"
-              }
-            ],
-            "name": "pgrService",
-            "type": "SEARCH_EVENT"
-          }
-        }
-      ],
-      "wrapperConfig": {
-        "filters": [],
-        "relations": [],
-        "rootEntity": "PgrServiceModel",
-        "wrapperName": "ComplaintWrapper",
-        "searchConfig": {
-          "select": [
-            "pgrService"
-          ],
-          "primary": "pgrService"
-        }
-      }
+      "heading": "COMPLAINTS INBOX",
+      "screenType": "TEMPLATE"
     },
     {
       "name": "COMPLAINT_CREATE",
@@ -550,474 +453,181 @@ final dynamic sampleComplaintFlows = {
         {
           "page": "complaintType",
           "type": "object",
-          "label": "COMPLAINT_TYPE_HEADING",
+          "label": "COMPLAINT TYPE",
           "order": 1,
           "properties": [
             {
               "type": "string",
-              "label": "COMPLAINT_TYPE_complaintType_LABEL",
-              "order": 1,
-              "value": "",
-              "format": "radio",
-              "hidden": false,
-              "infoText": "",
-              "readOnly": false,
+              "label": "Select your complaint type",
               "fieldName": "complaintType",
+              "format": "radio",
               "mandatory": true,
-              "deleteFlag": false,
-              "enums": [
-                {"code": "SyncNotWorking", "name": "Sync Not Working"},
-                {"code": "NotEnoughStock", "name": "Not Enough Stock"},
-                {"code": "Other", "name": "Other"}
-              ],
-              "innerLabel": "",
-              "schemaCode": "RAINMAKER-PGR.ServiceDefs",
-              "systemDate": false,
-              "validations": [
-                {
-                  "type": "required",
-                  "value": true,
-                  "message": "COMPLAINT_TYPE_complaintType_REQUIRED_ERROR"
-                }
-              ],
-              "errorMessage": "",
-              "isMultiSelect": false
-            },
-            {
-              "type": "string",
-              "label": "COMPLAINT_TYPE_otherReason_LABEL",
-              "order": 2,
-              "value": "",
-              "format": "text",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "otherReason",
-              "deleteFlag": false,
-              "innerLabel": "",
-              "schemaCode": "",
-              "systemDate": false,
-              "validations": [
-                {
-                  "type": "required",
-                  "value": true,
-                  "message": "COMPLAINT_TYPE_otherReason_REQUIRED_ERROR"
-                }
-              ],
-              "errorMessage": "",
-              "isMultiSelect": false,
-              "visibilityCondition": {
-                "expression": [
-                  {
-                    "condition": "complaintType.complaintType==Other"
-                  }
-                ]
-              }
-            }
-          ],
-          "actionLabel": "COMPLAINT_TYPE_ACTION_LABEL",
-          "description": "APPONE_COMPLAINTTYPE_DESCRIPTION"
-        },
-        {
-          "page": "locationDetails",
-          "type": "object",
-          "label": "LOCATION_DETAILS_HEADING",
-          "order": 3,
-          "properties": [
-            {
-              "type": "string",
-              "label": "COMPLAINT_DETAILS_administrativeArea_LABEL",
-              "order": 1,
-              "value": "",
-              "format": "locality",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "administrativeArea",
-              "mandatory": true,
-              "deleteFlag": false,
-              "innerLabel": "",
-              "systemDate": false,
-              "validations": [
-                {
-                  "type": "required",
-                  "value": true,
-                  "message": "COMPLAINT_DETAILS_administrativeArea_REQUIRED_ERROR"
-                }
-              ],
-              "errorMessage": "",
-              "isMultiSelect": false
-            },
-            {
-              "type": "string",
-              "label": "LOCATION_DETAILS_addressLine1_LABEL",
-              "order": 1,
-              "value": "",
-              "format": "text",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "addressLine1",
-              "deleteFlag": false,
-              "innerLabel": "",
-              "systemDate": false,
-              "validations": [],
-              "errorMessage": "",
-              "isMultiSelect": false
-            },
-            {
-              "type": "string",
-              "label": "LOCATION_DETAILS_addressLine2_LABEL",
-              "order": 2,
-              "value": "",
-              "format": "text",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "addressLine2",
-              "deleteFlag": false,
-              "innerLabel": "",
-              "systemDate": false,
-              "validations": [],
-              "errorMessage": "",
-              "isMultiSelect": false
-            },
-            {
-              "type": "string",
-              "label": "LOCATION_DETAILS_landmark_LABEL",
-              "order": 3,
-              "value": "",
-              "format": "text",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "landmark",
-              "deleteFlag": false,
-              "innerLabel": "",
-              "systemDate": false,
-              "validations": [],
-              "errorMessage": "",
-              "isMultiSelect": false
-            },
-            {
-              "type": "integer",
-              "label": "LOCATION_DETAILS_pincode_LABEL",
-              "order": 4,
-              "value": "",
-              "format": "text",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "pincode",
-              "deleteFlag": false,
-              "innerLabel": "",
-              "systemDate": false,
-              "validations": [],
-              "errorMessage": "",
-              "isMultiSelect": false
-            },
-            {
-              "type": "string",
               "enums": [
                 {
-                  "code": "PERMANENT",
-                  "name": "PERMANENT"
+                  "code": "TechnicalIssues",
+                  "name": "Technical Issues"
                 },
                 {
-                  "code": "CORRESPONDENCE",
-                  "name": "CORRESPONDENCE"
+                  "code": "PerformanceIssues",
+                  "name": "Performance Issues"
                 },
                 {
-                  "code": "OTHER",
-                  "name": "OTHER"
+                  "code": "StockIssues",
+                  "name": "Stock Issues"
+                },
+                {
+                  "code": "AppMalfunctionIssues",
+                  "name": "App Malfunction Issues"
+                },
+                {
+                  "code": "DataReconciliationIssues",
+                  "name": "Data Reconciliation Issues"
+                },
+                {
+                  "code": "AttendanceIssues",
+                  "name": "Attendance Issues"
+                },
+                {
+                  "code": "Others",
+                  "name": "Others"
                 }
               ],
-              "label": "LOCATION_DETAILS_typeOfAddress_LABEL",
-              "order": 5,
-              "format": "dropdown",
-              "hidden": true,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "typeOfAddress",
-              "deleteFlag": false,
-              "innerLabel": "",
-              "systemDate": false,
-              "validations": [],
-              "errorMessage": "",
-              "includeInForm": true,
-              "isMultiSelect": false,
-              "includeInSummary": false
+              "validations": [
+                {
+                  "type": "required",
+                  "value": true,
+                  "message": "Complaint type is required"
+                }
+              ]
             }
           ],
-          "actionLabel": "LOCATION_DETAILS_ACTION_LABEL",
-          "description": "LOCATION_DETAILS_DESCRIPTION"
+          "actionLabel": "NEXT"
         },
         {
           "page": "complaintDetails",
           "type": "object",
-          "label": "COMPLAINT_DETAILS_HEADING",
-          "order": 4,
+          "label": "COMPLAINT DETAILS",
+          "order": 2,
           "navigateTo": {
-            "name": "ComplaintsAcknowledgement",
+            "name": "complaintAcknowledgement",
             "type": "template"
           },
           "properties": [
             {
-              "type": "string",
-              "enums": [
-                {
-                  "code": "COMPLAINTS_RAISED_FOR_MYSELF",
-                  "name": "COMPLAINTFLOW_RAISED_FOR_MYSELF"
-                },
-                {
-                  "code": "COMPLAINTS_RAISED_FOR_ANOTHER_USER",
-                  "name": "COMPLAINTFLOW_RAISED_FOR_ANOTHER_USER"
-                }
-              ],
-              "label": "COMPLAINT_DETAILS_complaintRaisedFor_LABEL",
-              "order": 2,
-              "value": "",
-              "format": "radio",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "complaintRaisedFor",
+              "type": "date",
+              "label": "Date of complaint",
+              "fieldName": "complaintDate",
+              "format": "date",
               "mandatory": true,
-              "deleteFlag": false,
-              "innerLabel": "",
-              "systemDate": false,
               "validations": [
                 {
                   "type": "required",
                   "value": true,
-                  "message": "COMPLAINT_DETAILS_complaintRaisedFor_REQUIRED_ERROR"
-                }
-              ],
-              "errorMessage": "",
-              "isMultiSelect": false
-            },
-            {
-              "type": "string",
-              "label": "COMPLAINT_DETAILS_name_LABEL",
-              "order": 3,
-              "value": "",
-              "format": "text",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "name",
-              "mandatory": true,
-              "deleteFlag": false,
-              "innerLabel": "",
-              "systemDate": false,
-              "validations": [
-                {
-                  "type": "required",
-                  "value": true,
-                  "message": "COMPLAINT_DETAILS_name_REQUIRED_ERROR"
-                },
-                {
-                  "type": "minLength",
-                  "value": 2,
-                  "message": "COMPLAINT_DETAILS_name_LABEL_MIN_VALIDATION"
-                },
-                {
-                  "type": "maxLength",
-                  "value": 64,
-                  "message": "COMPLAINT_DETAILS_name_LABEL_MAX_VALIDATION"
-                }
-              ],
-              "errorMessage": "",
-              "isMultiSelect": false,
-              "autoFillCondition": [
-                {
-                  "value": "{{loggedInUserName}}",
-                  "expression": "complaintDetails.complaintRaisedFor==COMPLAINTS_RAISED_FOR_MYSELF"
+                  "message": "Complaint date is required"
                 }
               ]
             },
             {
               "type": "string",
-              "label": "COMPLAINT_DETAILS_contactNumber_LABEL",
-              "order": 4,
-              "value": "",
-              "format": "mobileNumber",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "contactNumber",
-              "mandatory": true,
-              "deleteFlag": false,
-              "innerLabel": "",
-              "prefixText": "+91",
-              "systemDate": false,
-              "validations": [
-                {
-                  "type": "required",
-                  "value": true,
-                  "message": "COMPLAINT_DETAILS_contactNumber_REQUIRED_ERROR"
-                },
-                {
-                  "type": "minLength",
-                  "value": 10,
-                  "message": "MOBILE_LENGTH_10_DIGIT"
-                },
-                {
-                  "type": "maxLength",
-                  "value": 10,
-                  "message": "MOBILE_LENGTH_10_DIGIT"
-                }
-              ],
-              "errorMessage": "",
-              "isMultiSelect": false,
-              "autoFillCondition": [
-                {
-                  "value": "{{loggedInUserMobileNumber}}",
-                  "expression": "complaintDetails.complaintRaisedFor==COMPLAINTS_RAISED_FOR_MYSELF"
-                }
-              ]
-            },
-            {
-              "type": "string",
-              "label": "COMPLAINT_DETAILS_supervisorName_LABEL",
-              "order": 5,
-              "value": "",
-              "format": "text",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "supervisorName",
-              "deleteFlag": false,
-              "innerLabel": "",
-              "systemDate": false,
-              "validations": [
-                {
-                  "type": "minLength",
-                  "value": 2,
-                  "message": "SUPERVISOR_name_LABEL_MIN_VALIDATION"
-                },
-                {
-                  "type": "maxLength",
-                  "value": 64,
-                  "message": "SUPERVISOR_DETAILS_name_LABEL_MAX_VALIDATION"
-                }
-              ],
-              "errorMessage": "",
-              "isMultiSelect": false
-            },
-            {
-              "type": "string",
-              "label": "COMPLAINT_DETAILS_supervisorContactNumber_LABEL",
-              "order": 6,
-              "value": "",
-              "format": "mobileNumber",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "supervisorContactNumber",
-              "deleteFlag": false,
-              "innerLabel": "",
-              "prefixText": "+91",
-              "systemDate": false,
-              "validations": [
-                {
-                  "type": "minLength",
-                  "value": 10,
-                  "message": "MOBILE_LENGTH_10_DIGITS"
-                },
-                {
-                  "type": "maxLength",
-                  "value": 10,
-                  "message": "MOBILE_LENGTH_10_DIGITS"
-                }
-              ],
-              "errorMessage": "",
-              "isMultiSelect": false
-            },
-            {
-              "type": "string",
-              "label": "COMPLAINT_DETAILS_complaintDescription_LABEL",
-              "order": 7,
-              "value": "",
+              "label": "Describe the issue",
+              "fieldName": "issueDescription",
               "format": "textArea",
-              "hidden": false,
-              "tooltip": "",
-              "helpText": "",
-              "infoText": "",
-              "readOnly": false,
-              "fieldName": "complaintDescription",
               "mandatory": true,
-              "deleteFlag": false,
-              "innerLabel": "",
-              "systemDate": false,
               "validations": [
                 {
                   "type": "required",
                   "value": true,
-                  "message": "COMPLAINT_DETAILS_complaintDescription_REQUIRED_ERROR"
+                  "message": "Issue description is required"
                 }
-              ],
-              "errorMessage": "",
-              "isMultiSelect": false
+              ]
+            },
+            {
+              "type": "string",
+              "label": "Complainant's name",
+              "fieldName": "complainantName",
+              "format": "text",
+              "mandatory": true,
+              "validations": [
+                {
+                  "type": "required",
+                  "value": true,
+                  "message": "Name is required"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "label": "Complainant's number",
+              "fieldName": "complainantNumber",
+              "format": "mobileNumber",
+              "mandatory": true,
+              "validations": [
+                {
+                  "type": "required",
+                  "value": true,
+                  "message": "Phone number is required"
+                },
+                {
+                  "type": "minLength",
+                  "value": 11,
+                  "message": "Phone number should be 11 digits"
+                },
+                {
+                  "type": "maxLength",
+                  "value": 11,
+                  "message": "Phone number should be 11 digits"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "label": "Supervisor's contact number",
+              "fieldName": "supervisorContactNumber",
+              "format": "mobileNumber",
+              "validations": [
+                {
+                  "type": "minLength",
+                  "value": 11,
+                  "message": "Phone number should be 11 digits"
+                },
+                {
+                  "type": "maxLength",
+                  "value": 11,
+                  "message": "Phone number should be 11 digits"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "label": "Describe the issue",
+              "fieldName": "complaintDescription",
+              "format": "textArea",
+              "mandatory": true,
+              "validations": [
+                {
+                  "type": "required",
+                  "value": true,
+                  "message": "Complaint description is required"
+                }
+              ]
             }
           ],
-          "actionLabel": "COMPLAINT_DETAILS_ACTION_LABEL",
-          "description": "COMPLAINT_DETAILS_DESCRIPTION"
+          "actionLabel": "SUBMIT COMPLAINT"
         }
       ],
       "version": 1,
-      "disabled": false,
+      "screenType": "FORM",
       "onAction": [
         {
           "actionType": "FETCH_TRANSFORMER_CONFIG",
           "properties": {
-            "onError": [
-              {
-                "actionType": "SHOW_TOAST",
-                "properties": {
-                  "message": "Failed to fetch config."
-                }
-              }
-            ],
             "configName": "complaintRegistration"
           }
         },
         {
           "actionType": "CREATE_EVENT",
           "properties": {
-            "entity": "",
-            "onError": [
-              {
-                "actionType": "SHOW_TOAST",
-                "properties": {
-                  "message": "Failed to create household."
-                }
-              }
-            ]
+            "entity": ""
           }
         },
         {
@@ -1030,64 +640,37 @@ final dynamic sampleComplaintFlows = {
               }
             ],
             "name": "complaintAcknowledgement",
-            "type": "TEMPLATE",
-            "onError": [
-              {
-                "actionType": "SHOW_TOAST",
-                "properties": {
-                  "message": "Navigation failed."
-                }
-              }
-            ],
-            "navigationMode": "popUntilAndPush",
-            "popUntilPageName": "complaintInbox"
+            "type": "TEMPLATE"
           }
         }
-      ],
-      "isSelected": true,
-      "screenType": "FORM",
-      "wrapperConfig": {
-        "filters": [],
-        "relations": [],
-        "rootEntity": "PgrServiceModel",
-        "wrapperName": "ComplaintWrapper",
-        "searchConfig": {
-          "select": [
-            "pgrService"
-          ],
-          "primary": "pgrService"
-        }
-      }
+      ]
     },
     {
       "body": [
         {
           "type": "template",
-          "label": "COMPLAINT_ACKNOWLEDGEMENT_SUCCESS_PANEL_CARD_LABEL",
+          "label": "Complaint Submitted",
           "format": "panelCard",
-          "heading": "COMPLAINT_ACKNOWLEDGEMENT_SUCCESS_PANEL_CARD_LABEL",
+          "heading": "Complaint Submitted",
           "fieldName": "complaintSuccess",
-          "mandatory": true,
           "properties": {
             "type": "success"
           },
-          "description": "COMPLAINT_ACKNOWLEDGEMENT_SUCCESS_PANEL_CARD_DESCRIPTION",
+          "description": "The complaint has been registered successfully and sent to the concerned person.",
           "primaryAction": {
             "type": "template",
-            "label": "COMPLAINT_ACKNOWLEDGEMENT_SUCCESS_PANEL_CARD_ACTION_LABEL",
+            "label": "Go Back To Home",
             "format": "button",
-            "hidden": false,
             "onAction": [
               {
                 "actionType": "NAVIGATION",
                 "properties": {
-                  "name": "complaintInbox",
-                  "type": "TEMPLATE"
+                  "name": "HOME",
+                  "type": "HOME"
                 }
               }
             ],
-            "fieldName": "backToComplaints",
-            "mandatory": true,
+            "fieldName": "backToHome",
             "properties": {
               "type": "primary"
             }
@@ -1095,25 +678,7 @@ final dynamic sampleComplaintFlows = {
         }
       ],
       "name": "complaintAcknowledgement",
-      "header": [
-        {
-          "label": "Back",
-          "format": "backLink",
-          "onAction": [
-            {
-              "actionType": "BACK_NAVIGATION",
-              "properties": {
-                "name": "complaintInbox",
-                "type": "TEMPLATE"
-              }
-            }
-          ],
-          "mandatory": true
-        }
-      ],
-      "heading": "",
-      "screenType": "TEMPLATE",
-      "description": ""
+      "screenType": "TEMPLATE"
     },
     {
       "body": [
@@ -1124,55 +689,46 @@ final dynamic sampleComplaintFlows = {
             {
               "data": [
                 {
-                  "key": "COMPLAINT_VIEW_COMPLAINTS_NUMBER",
-                  "value": "{{contextData.0.PgrServiceModel.serviceRequestId}}",
-                  "defaultValue": "Sync data to generate complaint number"
+                  "key": "Complaint Number",
+                  "value": "{{contextData.0.PgrServiceModel.serviceRequestId}}"
                 },
                 {
-                  "key": "COMPLAINT_VIEW_COMPLAINTS_TYPE",
-                  "value": "{{contextData.0.PgrServiceModel.serviceCode}}",
-                  "defaultValue": "NA"
+                  "key": "Complaint Type",
+                  "value": "{{contextData.0.PgrServiceModel.serviceCode}}"
                 },
                 {
-                  "key": "COMPLAINT_VIEW_COMPLAINTS_DATE",
-                  "value": "{{fn:formatDate(contextData.0.PgrServiceModel.auditDetails.createdTime, 'date', dd MMM yyyy)}}",
-                  "defaultValue": "NA"
+                  "key": "Complaint Date",
+                  "value": "{{fn:formatDate(contextData.0.PgrServiceModel.auditDetails.createdTime, 'date', dd MMM yyyy)}}"
                 },
                 {
-                  "key": "COMPLAINT_VIEW_COMPLAINTS_AREA",
-                  "value": "{{contextData.0.PgrServiceModel.address.locality.code}}",
-                  "defaultValue": "NA"
+                  "key": "Area",
+                  "value": "{{contextData.0.PgrServiceModel.address.locality.code}}"
                 },
                 {
-                  "key": "COMPLAINT_VIEW_COMPLAINANT_CONTACT",
-                  "value": "{{contextData.0.PgrServiceModel.user.mobileNumber}}",
-                  "defaultValue": "NA"
+                  "key": "Complainant Contact",
+                  "value": "{{contextData.0.PgrServiceModel.user.mobileNumber}}"
                 },
                 {
-                  "key": "COMPLAINT_VIEW_COMPLAINT_STATUS",
-                  "value": "{{contextData.0.PgrServiceModel.applicationStatus}}",
-                  "defaultValue": "NA"
+                  "key": "Status",
+                  "value": "{{contextData.0.PgrServiceModel.applicationStatus}}"
                 },
                 {
-                  "key": "COMPLAINT_VIEW_COMPLAINT_DESCRIPTION",
-                  "value": "{{contextData.0.PgrServiceModel.description}}",
-                  "defaultValue": "NA"
+                  "key": "Description",
+                  "value": "{{contextData.0.PgrServiceModel.description}}"
                 }
               ],
               "type": "template",
               "format": "labelPairList",
-              "fieldName": "complaintsLabelPair",
-              "mandatory": true
+              "fieldName": "complaintsLabelPair"
             }
-          ],
-          "fieldName": "listOfComplaints"
+          ]
         }
       ],
       "name": "complaintView",
       "footer": [
         {
           "type": "template",
-          "label": "COMPLAINT_VIEW_ACTION_LABEL",
+          "label": "CLOSE",
           "format": "button",
           "onAction": [
             {
@@ -1184,59 +740,15 @@ final dynamic sampleComplaintFlows = {
             }
           ],
           "fieldName": "close",
-          "mandatory": true,
           "properties": {
             "size": "large",
             "type": "primary",
-            "mainAxisSize": "max",
-            "mainAxisAlignment": "center"
+            "mainAxisSize": "max"
           }
         }
       ],
-      "header": [
-        {
-          "label": "Back",
-          "format": "backLink",
-          "onAction": [
-            {
-              "actionType": "BACK_NAVIGATION",
-              "properties": {}
-            }
-          ],
-          "mandatory": true
-        }
-      ],
-      "heading": "COMPLAINT_VIEW_HEADING",
-      "screenType": "TEMPLATE",
-      "description": "",
-      "initActions": [
-        {
-          "actionType": "SEARCH_EVENT",
-          "properties": {
-            "data": [
-              {
-                "key": "clientReferenceId",
-                "value": "{{navigation.clientReferenceId}}",
-                "operation": "equals"
-              }
-            ],
-            "name": "pgrService",
-            "type": "SEARCH_EVENT"
-          }
-        }
-      ],
-      "wrapperConfig": {
-        "filters": [],
-        "relations": [],
-        "rootEntity": "PgrServiceModel",
-        "wrapperName": "ComplaintWrapper",
-        "searchConfig": {
-          "select": [
-            "pgrService"
-          ],
-          "primary": "pgrService"
-        }
-      }
+      "heading": "COMPLAINT DETAILS",
+      "screenType": "TEMPLATE"
     }
   ],
   "order": 4,

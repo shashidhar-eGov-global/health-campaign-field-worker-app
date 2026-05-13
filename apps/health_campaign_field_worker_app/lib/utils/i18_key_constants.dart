@@ -30,6 +30,9 @@ const selectSurveyFormShowcase = SelectSurveyFormShowcase();
 const stockDetailsReturnedShowcase = StockDetailsReturnedShowcase();
 const stockReconciliationShowcase = StockReconciliationShowcase();
 const stockReconciliationMetrics = StockReconciliationMetrics();
+const closeHousehold = CloseHousehold();
+const inventoryStock = InventoryStock();
+const bednetRegistration = BednetRegistration();
 
 
 class Attendance {
@@ -925,7 +928,6 @@ class BeneficiaryID {
   String get beneficiaryIdsReFetch => 'BENEFICIARY_IDS_RE_FETCH';
 
   String get totalBeneficiaryIds => 'TOTAL_BENEFICIARY_IDS';
-
 }
 
 class DataShare {
@@ -1561,4 +1563,309 @@ class DatabaseError {
   String get databaseErrorMessage => 'DATABASE_ERROR_MESSAGE';
 
   String get closeAppButton => 'DATABASE_ERROR_CLOSE_APP';
+}
+
+// ============================================================
+// CloseHousehold — updated to match screens
+// New constants added:
+//   - summaryDateLabel      → CLOSEHOUSEHOLD_SUMMARY_DATE_LABEL
+//   - summaryHeading        → CLOSEHOUSEHOLD_SUMMARY_HEADING
+//   - summaryActionLabel    → CLOSEHOUSEHOLD_SUMMARY_ACTION_LABEL
+//   - successViewDetails    → CLOSEHOUSEHOLD_SUCCESS_VIEW_DETAILS
+//   - successBackToSearch   → CLOSEHOUSEHOLD_SUCCESS_BACK_TO_SEARCH
+// ============================================================
+class CloseHousehold {
+  const CloseHousehold();
+
+  // ── Form page ──────────────────────────────────────────────
+
+  String get closeHouseholdDetailsHeading =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_HEADING';
+
+  String get closeHouseholdDetailsDescription =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_DESCRIPTION';
+
+  String get settlementLabel =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_settlement_LABEL';
+
+  String get gpsAccuracyLabel =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_latLng_LABEL';
+
+  String get headNameLabel =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_headName_LABEL';
+
+  String get scannerLabel =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_scanner_LABEL';
+
+  // ── Form validations ───────────────────────────────────────
+
+  String get settlementRequired =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_administrativeArea_REQUIRED_ERROR';
+
+  String get gpsRequired =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_latLng_REQUIRED_ERROR';
+
+  String get headNameMinLength =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_headName_MIN_LENGTH_ERROR';
+
+  // ── Form action ────────────────────────────────────────────
+
+  String get detailsActionLabel =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDDETAILS_ACTION_LABEL';
+
+  // ── Summary page ───────────────────────────────────────────
+
+  /// Page heading — "Summary"
+  String get summaryHeading =>
+      'CLOSEHOUSEHOLD_SUMMARY_HEADING';
+
+  /// Row label for the auto-captured date — "Date"
+  String get summaryDateLabel =>
+      'CLOSEHOUSEHOLD_SUMMARY_DATE_LABEL';
+
+  /// Row label for settlement — "Settlement"
+  String get summarySettlement =>
+      'CLOSEHOUSEHOLD_SUMMARY_SETTLEMENT_LABEL';
+
+  /// Row label for household head name — "Household Head Name"
+  String get summaryHeadName =>
+      'CLOSEHOUSEHOLD_SUMMARY_HEAD_NAME_LABEL';
+
+  /// Row label for GPS accuracy — "GPS accuracy"
+  String get summaryGpsAccuracy =>
+      'CLOSEHOUSEHOLD_SUMMARY_GPS_ACCURACY_LABEL';
+
+  /// Submit CTA on the summary page — "Submit"
+  String get summaryActionLabel =>
+      'CLOSEHOUSEHOLD_SUMMARY_ACTION_LABEL';
+
+  // ── Success page ───────────────────────────────────────────
+
+  /// Success banner heading — "Data recorded successfully"
+  String get successHeading =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDSUCCESS_HEADING';
+
+  /// Success banner description — "The data has been recorded successfully."
+  String get successDescription =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDSUCCESS_DESCRIPTION';
+
+  /// Primary CTA — "View Household Details"
+  String get successViewDetails =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDSUCCESS_PRIMARY_ACTION_LABEL';
+
+  /// Secondary CTA — "Back to Search"
+  String get successBackToSearch =>
+      'CLOSEHOUSEHOLD_CLOSEHOUSEHOLDSUCCESS_SECONDARY_ACTION_LABEL';
+}
+
+class InventoryStock {
+  const InventoryStock();
+
+  String get supervisorCodeLabel => 'INVENTORY_SUPERVISOR_CODE_LABEL';
+
+  String get supervisorCodeHelptext => 'INVENTORY_SUPERVISOR_CODE_HELPTEXT';
+
+  String get supervisorCodeRequired =>
+      'INVENTORY_SUPERVISOR_CODE_REQUIRED_MESSAGE';
+
+  String get quantityEmptyReturnedLabel =>
+      'INVENTORY_QUANTITY_EMPTY_RETURNED_LABEL';
+
+  String get quantityUnusedReturnedLabel =>
+      'INVENTORY_QUANTITY_UNUSED_RETURNED_LABEL';
+
+  String get quantityPartialReturnedLabel =>
+      'INVENTORY_QUANTITY_PARTIAL_RETURNED_LABEL';
+
+  String get quantityExceedsStockBalance =>
+      'INVENTORY_QUANTITY_EXCEEDS_STOCK_BALANCE_MESSAGE';
+
+  String get transactionDateLabel => 'INVENTORY_TRANSACTION_DATE_LABEL';
+
+  String get dateOfIssueLabel => 'INVENTORY_DATE_OF_ISSUE_LABEL';
+
+  String get dateOfReturnLabel => 'INVENTORY_DATE_OF_RETURN_LABEL';
+
+  String get transactionDateRequired =>
+      'INVENTORY_TRANSACTION_DATE_REQUIRED_MESSAGE';
+}
+
+class BednetRegistration {
+  const BednetRegistration();
+
+  // Search
+  String get searchHeading => 'BEDNET_SEARCH_INDIVIDUALS_HEADING';
+
+  String get searchDescription => 'BEDNET_SEARCH_INDIVIDUALS_DESCRIPTION';
+
+  String get registerNewHousehold => 'BEDNET_REGISTER_NEW_HOUSEHOLD';
+
+  String get searchPlaceholder => 'BEDNET_SEARCH_PLACEHOLDER';
+
+  String get searchByBeneficiaryId => 'BEDNET_SEARCH_BY_BENEFICIARY_ID';
+
+  String get searchByProximity => 'BEDNET_SEARCH_BY_PROXIMITY';
+
+  String get searchByName => 'BEDNET_SEARCH_BY_NAME';
+
+  String get searchResultsLabel => 'BEDNET_SEARCH_RESULTS_LABEL';
+
+  // Location
+  String get locationHeading => 'BEDNET_HOUSEHOLD_LOCATION_HEADING';
+
+  String get settlementLabel => 'BEDNET_HOUSEHOLD_LOCATION_SETTLEMENT_LABEL';
+
+  String get settlementRequired =>
+      'BEDNET_HOUSEHOLD_LOCATION_SETTLEMENT_REQUIRED';
+
+  String get gpsLabel => 'BEDNET_HOUSEHOLD_LOCATION_GPS_LABEL';
+
+  String get gpsRequired => 'BEDNET_HOUSEHOLD_LOCATION_GPS_REQUIRED';
+
+  String get gpsAccuracyLabel =>
+      'BEDNET_HOUSEHOLD_LOCATION_GPS_ACCURACY_LABEL';
+
+  String get gpsAccuracyError =>
+      'BEDNET_HOUSEHOLD_LOCATION_GPS_ACCURACY_ERROR';
+
+  // Registration
+  String get registrationHeading => 'BEDNET_HOUSEHOLD_REGISTRATION_HEADING';
+
+  String get dateLabel => 'BEDNET_HOUSEHOLD_REGISTRATION_DATE_LABEL';
+
+  String get dateRequired => 'BEDNET_HOUSEHOLD_REGISTRATION_DATE_REQUIRED';
+
+  String get headNameLabel => 'BEDNET_HOUSEHOLD_REGISTRATION_HEAD_NAME_LABEL';
+
+  String get headNameRequired =>
+      'BEDNET_HOUSEHOLD_REGISTRATION_HEAD_NAME_REQUIRED';
+
+  String get headNameMinLength =>
+      'BEDNET_HOUSEHOLD_REGISTRATION_HEAD_NAME_MIN_LENGTH';
+
+  String get headNameMaxLength =>
+      'BEDNET_HOUSEHOLD_REGISTRATION_HEAD_NAME_MAX_LENGTH';
+
+  String get mobileLabel => 'BEDNET_HOUSEHOLD_REGISTRATION_MOBILE_LABEL';
+
+  String get mobileRequired =>
+      'BEDNET_HOUSEHOLD_REGISTRATION_MOBILE_REQUIRED';
+
+  String get mobileNumericOnly =>
+      'BEDNET_HOUSEHOLD_REGISTRATION_MOBILE_NUMERIC_ONLY';
+
+  String get mobileLengthError =>
+      'BEDNET_HOUSEHOLD_REGISTRATION_MOBILE_LENGTH_ERROR';
+
+  String get memberCountLabel =>
+      'BEDNET_HOUSEHOLD_REGISTRATION_MEMBER_COUNT_LABEL';
+
+  String get memberCountRequired =>
+      'BEDNET_HOUSEHOLD_REGISTRATION_MEMBER_COUNT_REQUIRED';
+
+  String get memberCountMin =>
+      'BEDNET_HOUSEHOLD_REGISTRATION_MEMBER_COUNT_MIN';
+
+  String get memberCountMax =>
+      'BEDNET_HOUSEHOLD_REGISTRATION_MEMBER_COUNT_MAX';
+
+  String get itnQuantityLabel =>
+      'BEDNET_HOUSEHOLD_REGISTRATION_ITN_QUANTITY_LABEL';
+
+  // Summary / Household Details
+  String get householdDetailsHeading => 'BEDNET_HOUSEHOLD_DETAILS_HEADING';
+
+  String get summaryHouseholdHeadLabel =>
+      'BEDNET_SUMMARY_HOUSEHOLD_HEAD_LABEL';
+
+  String get summaryMemberCountLabel => 'BEDNET_SUMMARY_MEMBER_COUNT_LABEL';
+
+  String get summaryItnQuantityLabel => 'BEDNET_SUMMARY_ITN_QUANTITY_LABEL';
+
+  String get summaryMobileNumberLabel =>
+      'BEDNET_SUMMARY_MOBILE_NUMBER_LABEL';
+
+  // Common
+  String get commonNext => 'BEDNET_COMMON_NEXT';
+
+  // Education / Health Talk
+  String get educationHeading => 'BEDNET_EDUCATION_HEADING';
+
+  String get educationDescription => 'BEDNET_EDUCATION_DESCRIPTION';
+
+  String get educationInstructionLabel =>
+      'BEDNET_EDUCATION_INSTRUCTION_LABEL';
+
+  String get educationSubmitLabel => 'BEDNET_EDUCATION_SUBMIT_LABEL';
+
+  String get educationMsgAirNet => 'BEDNET_EDUCATION_MSG_AIR_NET_LABEL';
+
+  String get educationMsgTuckNet => 'BEDNET_EDUCATION_MSG_TUCK_NET_LABEL';
+
+  String get educationMsgRollUp => 'BEDNET_EDUCATION_MSG_ROLL_UP_LABEL';
+
+  String get educationMsgWashNet => 'BEDNET_EDUCATION_MSG_WASH_NET_LABEL';
+
+  String get educationMsgMendNet => 'BEDNET_EDUCATION_MSG_MEND_NET_LABEL';
+
+  String get educationMsgProtectsMalaria =>
+      'BEDNET_EDUCATION_MSG_PROTECTS_MALARIA_LABEL';
+
+  String get educationMsgSleepInside =>
+      'BEDNET_EDUCATION_MSG_SLEEP_INSIDE_LABEL';
+
+  String get educationCheckboxRequired =>
+      'BEDNET_EDUCATION_CHECKBOX_REQUIRED';
+
+  // Delivery Confirmation
+  String get deliveryConfirmationHeading =>
+      'BEDNET_DELIVERY_CONFIRMATION_HEADING';
+
+  String get deliveryConfirmationDescription =>
+      'BEDNET_DELIVERY_CONFIRMATION_DESCRIPTION';
+
+  String get deliverySubmitLabel => 'BEDNET_DELIVERY_SUBMIT_LABEL';
+
+  String get deliveryCancelLabel => 'BEDNET_DELIVERY_CANCEL_LABEL';
+
+  String get deliveryConfirmPopupTitle =>
+      'BEDNET_DELIVERY_CONFIRM_POPUP_TITLE';
+
+  String get deliveryConfirmPopupDescription =>
+      'BEDNET_DELIVERY_CONFIRM_POPUP_DESCRIPTION';
+
+  String get deliveryConfirmYes => 'BEDNET_DELIVERY_CONFIRM_YES';
+
+  String get deliveryConfirmNo => 'BEDNET_DELIVERY_CONFIRM_NO';
+
+  String get deliveryHouseholdHeadLabel =>
+      'BEDNET_DELIVERY_HOUSEHOLD_HEAD_LABEL';
+
+  String get deliveryMemberCountLabel =>
+      'BEDNET_DELIVERY_MEMBER_COUNT_LABEL';
+
+  String get deliveryItnQuantityLabel =>
+      'BEDNET_DELIVERY_ITN_QUANTITY_LABEL';
+
+  String get deliveryInsufficientStock =>
+      'BEDNET_DELIVERY_INSUFFICIENT_STOCK';
+
+  String get deliveryConfirmCheckboxLabel =>
+      'BEDNET_DELIVERY_CONFIRM_CHECKBOX_LABEL';
+
+  String get deliveryConfirmRequired => 'BEDNET_DELIVERY_CONFIRM_REQUIRED';
+
+  // Delivery Success
+  String get deliverySuccessHeading => 'BEDNET_DELIVERY_SUCCESS_HEADING';
+
+  String get deliverySuccessDescription =>
+      'BEDNET_DELIVERY_SUCCESS_DESCRIPTION';
+
+  String get deliveryETokenLabel => 'BEDNET_DELIVERY_ETOKEN_LABEL';
+
+  String get deliverySuccessViewDetails =>
+      'BEDNET_DELIVERY_SUCCESS_VIEW_DETAILS';
+
+  String get deliverySuccessBackToSearch =>
+      'BEDNET_DELIVERY_SUCCESS_BACK_TO_SEARCH';
 }
